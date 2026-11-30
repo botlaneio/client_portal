@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "botlane-portal",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "main": ".open-next/worker.js",
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference that OpenNext uses; the service name must match the Worker name.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "botlane-portal" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "botlane-portal",
+      // Replace with the id printed by `npx wrangler d1 create botlane-portal` (see README).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_URL": "https://app.botlane.io",
+    "EMAIL_FROM": "botLane <portal@botlane.io>"
+  }
+  // Uncomment once the Worker is approved to go live:
+  // "routes": [{ "pattern": "app.botlane.io", "custom_domain": true }]
+  //
+  // Secrets (never committed; set with `npx wrangler secret put <NAME>`):
+  //   RESEND_API_KEY  sends the sign-in emails. Without it, sign-in links are only written to the Worker log.
+}

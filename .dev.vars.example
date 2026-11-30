@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+APP_URL=http://localhost:3000
+# RESEND_API_KEY=re_xxx   # optional locally: without it the sign-in link is printed in the terminal
