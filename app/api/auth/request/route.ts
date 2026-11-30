@@ -1,8 +1,9 @@
 import { requestEmailLink } from "@/lib/auth/email-link";
-import { sameOrigin, seeOther } from "@/lib/http";
+import { trustedOrigin, seeOther } from "@/lib/http";
 
 export async function POST(req: Request) {
-  if (!sameOrigin(req)) return new Response("Forbidden", { status: 403 });
+  // The website's branded /login form posts here too (see TRUSTED_ORIGINS).
+  if (!trustedOrigin(req)) return new Response("Forbidden", { status: 403 });
   const form = await req.formData();
   await requestEmailLink(String(form.get("email") ?? ""));
   // Same answer whether or not the address has an account.
