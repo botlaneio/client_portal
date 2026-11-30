@@ -50,7 +50,7 @@ Sign in with `demo@botlane.io`. Without `RESEND_API_KEY` no email is sent: the s
      --owner-email jo@acme.com --owner-name "Jo Smith" > /tmp/acme.sql
    npx wrangler d1 execute DB --remote --file=/tmp/acme.sql
    ```
-8. When it looks right, uncomment the `app.botlane.io` route in `wrangler.jsonc` and deploy again. Or connect the repo in Cloudflare (Workers → Settings → Builds) with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy`, as bot-central does.
+8. Live: the `app.botlane.io` route is on in `wrangler.jsonc`, and the repo is connected to Cloudflare Workers Builds (build `npx opennextjs-cloudflare build`, deploy `npx opennextjs-cloudflare deploy`). Every push to `main` deploys.
 
 Never run `db:seed:local` against the live database.
 
