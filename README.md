@@ -42,14 +42,15 @@ Sign in with `demo@botlane.io`. Without `RESEND_API_KEY` no email is sent: the s
 2. `npx wrangler d1 create botlane-portal`, then paste the printed `database_id` into `wrangler.jsonc`.
 3. `npm run db:migrate:remote`
 4. Sign-in emails: create a Resend account, verify the botlane.io domain, then `npx wrangler secret put RESEND_API_KEY`. Change `EMAIL_FROM` in `wrangler.jsonc` if you want another sender.
-5. `npm run deploy` (first deploy lands on the workers.dev address only).
-6. Add the first client (prints SQL and their API key once):
+5. Optional, Google and Microsoft sign-in: create the two OAuth apps with [docs/oauth-setup.md](docs/oauth-setup.md), then `npx wrangler secret put` each of `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`. Skip it and only the email link shows. If the portal's address isn't app.botlane.io, change `APP_URL` and the callback URLs to match.
+6. `npm run deploy` (first deploy lands on the workers.dev address only).
+7. Add the first client (prints SQL and their API key once):
    ```bash
    node scripts/new-client.mjs --name "Acme Ltd" --vertical manufacturing --tz America/Chicago \
      --owner-email jo@acme.com --owner-name "Jo Smith" > /tmp/acme.sql
    npx wrangler d1 execute DB --remote --file=/tmp/acme.sql
    ```
-7. When it looks right, uncomment the `app.botlane.io` route in `wrangler.jsonc` and deploy again. Or connect the repo in Cloudflare (Workers → Settings → Builds) with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy`, as bot-central does.
+8. When it looks right, uncomment the `app.botlane.io` route in `wrangler.jsonc` and deploy again. Or connect the repo in Cloudflare (Workers → Settings → Builds) with build command `npx opennextjs-cloudflare build` and deploy command `npx opennextjs-cloudflare deploy`, as bot-central does.
 
 Never run `db:seed:local` against the live database.
 

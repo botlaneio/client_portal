@@ -1,3 +1,9 @@
 # Copy to .dev.vars for local development. Never commit .dev.vars.
 APP_URL=http://localhost:3000
 # RESEND_API_KEY=re_xxx   # optional locally: without it the sign-in link is printed in the terminal
+
+# Optional: Google and Microsoft sign-in (docs/oauth-setup.md). Leave empty to show only the email link.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
