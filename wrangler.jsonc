@@ -17,7 +17,7 @@
       "binding": "DB",
       "database_name": "botlane-portal",
       // Replace with the id printed by `npx wrangler d1 create botlane-portal` (see README).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a5d80013-d8e9-49df-aa5e-ba9634cd1667",
       "migrations_dir": "migrations"
     }
   ],

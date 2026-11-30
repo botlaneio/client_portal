@@ -48,6 +48,20 @@ For local testing, put the same four lines (`NAME=value`) to `.dev.vars` (copied
 `APP_URL` is a normal var in `wrangler.jsonc` for the live site (`https://app.botlane.io`).
 A button only appears once both its ID and secret are set, so you can turn on one provider at a time.
 
+## Current setup (30 November 2026)
+
+- **Google**: Cloud project "bot central dashboard" (`bot-central-dashboard`), External and In production, no logo
+  (adding one forces Google's brand verification). Client "Client portal" allows `https://app.botlane.io`,
+  the test address `https://botlane-portal.frosty-scene-ebb7.workers.dev`, `localhost:8787` and `localhost:3000`.
+- **Microsoft**: Entra app "botLane client portal" in the Default Directory, any organisation plus personal accounts,
+  the same four callback addresses, optional claims `email` and `xms_edov`. Publisher domain `botlane.io`
+  (verified with a TXT record in Cloudflare). The client secret expires 30 November 2028.
+- **Tested**: Google and Microsoft sign-in both work on localhost and on the workers.dev test address.
+- **Publisher verification is paused.** Until it's done, people signing in with a company Microsoft 365 account
+  need their IT admin to approve the app once, and the consent screen says "unverified". Personal Microsoft
+  accounts and Google are unaffected. Finishing it needs a Microsoft Partner Center account for BotLane LLC (US),
+  which in turn needs a US-based Entra directory (a paid Microsoft licence); the current directory is set to India.
+
 ## How it works (for reference)
 
 - `/api/auth/google` and `/api/auth/microsoft` start sign-in (PKCE + state in a 10-minute httpOnly cookie).
