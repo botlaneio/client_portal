@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Automations" };
 
 export default async function AutomationsPage() {
-  const session = await requireSession();
+  const session = await requireSession("/automations");
   const since = new Date(Date.now() - 30 * 864e5).toISOString();
 
   const [automations, events] = await Promise.all([
