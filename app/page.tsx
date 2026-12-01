@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink, X } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
 import { requireSession } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { buildToday, type ApprovalRow, type EventRow } from "@/lib/today";
+import { canDecide, decisionLabels, doneNotice } from "@/lib/decisions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Today" };
 
-export default async function TodayPage() {
+export default async function TodayPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const session = await requireSession();
+  const notice = doneNotice((await searchParams).done);
+  const mayDecide = canDecide(session.role);
   const since = new Date(Date.now() - 8 * 864e5).toISOString();
 
   const [approvals, events] = await Promise.all([
@@ -48,6 +51,12 @@ export default async function TodayPage() {
     <>
       <AppHeader session={session} current="/" />
       <main className="page">
+        {notice && (
+          <p className="notice" role="status">
+            {notice}
+          </p>
+        )}
+
         <div className="intro">
           <p className="eyebrow">{view.dateLine}</p>
           <h1 className="headline">{view.headline}</h1>
@@ -84,18 +93,38 @@ export default async function TodayPage() {
                         {w.automation_name} · since {w.since}
                       </span>
                     </div>
-                    {w.ref_url && (
-                      <a className="button button-primary" href={w.ref_url} target="_blank" rel="noopener noreferrer">
-                        Open
-                        <ExternalLink size={14} aria-hidden="true" />
-                        <span className="visually-hidden"> (opens in a new tab)</span>
-                      </a>
-                    )}
+                    <div className="item-actions">
+                      {mayDecide && (
+                        <form action={`/api/approvals/${encodeURIComponent(w.id)}`} method="post" className="decide">
+                          <button type="submit" name="decision" value="approve" className="button button-primary">
+                            <Check size={16} aria-hidden="true" />
+                            {decisionLabels(w.kind).approve}
+                            <span className="visually-hidden">: {w.title}</span>
+                          </button>
+                          <button type="submit" name="decision" value="reject" className="button">
+                            <X size={16} aria-hidden="true" />
+                            {decisionLabels(w.kind).reject}
+                            <span className="visually-hidden">: {w.title}</span>
+                          </button>
+                        </form>
+                      )}
+                      {w.ref_url && (
+                        <a className="button button-quiet" href={w.ref_url} target="_blank" rel="noopener noreferrer">
+                          Open
+                          <ExternalLink size={14} aria-hidden="true" />
+                          <span className="visually-hidden"> {w.title} (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ol>
             )}
-            <p className="phase-note">Approving from this page arrives in the next update. For now, Open takes you to where the item lives.</p>
+            <p className="phase-note">
+              {mayDecide
+                ? "Your decision goes straight back to the automation that asked. Open shows the item where it lives."
+                : "Your access is view-only. The account owner approves and rejects."}
+            </p>
           </section>
 
           <section aria-labelledby="ran-h" className="col-side">

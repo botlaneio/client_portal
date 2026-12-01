@@ -89,6 +89,27 @@ curl -X POST https://app.botlane.io/api/events \
 
 Response: `{"results":[{"status":"stored" | "duplicate" | "rejected", "error"?: "..."}]}`. 401 for a bad key, 422 when every event was rejected.
 
+## Decisions API
+
+When the client presses Approve or Reject on Today, the approval is closed with that decision and a line goes on the timeline (`approval.approved` or `approval.rejected`). The automation that asked reads it here:
+
+```
+GET https://app.botlane.io/api/decisions?since=2026-11-30T00:00:00Z&automation=rfq-to-quote
+Authorization: Bearer <the client's API key>
+```
+
+`since` (exclusive) and `automation` are optional. Response, oldest first, up to 100 at a time (`more: true` means pass the last `decided_at` back as `since`):
+
+```json
+{"decisions":[{"subject_id":"quote-Q-1042","kind":"quote","decision":"approved","decided_at":"2026-11-30T23:56:41.494Z","automation":"rfq-to-quote","decided_by":"Priya Shah"}],"more":false}
+```
+
+Viewers can see Today but not decide. If the automation asks again with the same `subject_id`, the item reopens and the old decision is cleared.
+
+## Demo data
+
+The live database holds only the labelled demo client (Northfield Fabrication). `npm run db:demo:remote` (or `:local`) replaces its automations, events and approvals with six fresh weeks of activity, relative to now, and leaves its people and sign-ins alone. Run it again whenever the demo looks stale.
+
 ## Defaults chosen in phase 1 (change any of them)
 
 - Address `app.botlane.io`, one portal for US and India clients.
