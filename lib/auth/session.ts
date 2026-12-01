@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { loginPath } from "@/lib/auth/site";
 import { db, nowIso } from "@/lib/db";
 import { randomToken, sha256Hex } from "@/lib/crypto";
 
@@ -80,10 +81,10 @@ export async function getSession(): Promise<Session | null> {
   };
 }
 
-/** Like getSession, but sends anyone signed out to /login. */
-export async function requireSession(): Promise<Session> {
+/** Like getSession, but sends anyone signed out to sign in, then back to `next` (the page they asked for). */
+export async function requireSession(next = "/"): Promise<Session> {
   const session = await getSession();
-  if (!session) redirect("/login");
+  if (!session) redirect(loginPath(next));
   return session;
 }
 

@@ -6,6 +6,7 @@ interface __BaseEnv_CloudflareEnv {
 	ASSETS: Fetcher;
 	EMAIL_FROM: "botLane <portal@botlane.io>";
 	APP_URL: string;
+	SITE_URL: string;
 	WORKER_SELF_REFERENCE: Fetcher /* botlane-portal */;
 }
 declare namespace Cloudflare {
@@ -16,7 +17,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "EMAIL_FROM" | "APP_URL">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "EMAIL_FROM" | "APP_URL" | "SITE_URL">> {}
 }
 declare module "*.txt" {
 	const value: string;

@@ -32,7 +32,7 @@ npm run db:seed:local                   # demo client "Northfield Fabrication", 
 npm run preview                         # builds and serves the Worker on http://localhost:8787
 ```
 
-Sign in with `demo@botlane.io`. Without `RESEND_API_KEY` no email is sent: the sign-in link is printed in the terminal. Open it and press **Sign in to botLane**.
+The only sign-in and sign-up pages are on the website (botlane.io/login and /signup, set by `SITE_URL`); the portal's `/login` and `/signup` forward there, keeping `?sent`, `?expired`, `?error` and `?next`. To sign in locally, ask for a link directly: `curl -i -X POST -H 'Origin: http://localhost:8787' -d email=demo@botlane.io http://localhost:8787/api/auth/request`.
 
 `npm run dev` also works (http://localhost:3000; set `APP_URL=http://localhost:3000` in `.dev.vars`).
 

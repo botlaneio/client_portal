@@ -1,6 +1,7 @@
 import { db, env, nowIso } from "@/lib/db";
 import { randomToken, sha256Hex } from "@/lib/crypto";
 import { sendEmail } from "@/lib/email";
+import { safeNextPath } from "@/lib/auth/oauth/claims";
 
 const LINK_MINUTES = 15;
 const MAX_LINKS_PER_HOUR = 5;
@@ -11,7 +12,7 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Emails a one-time sign-in link, but only to someone who belongs to an org.
  * The caller always shows the same "check your email" message, so this never reveals who has an account.
  */
-export async function requestEmailLink(rawEmail: string): Promise<void> {
+export async function requestEmailLink(rawEmail: string, next = "/"): Promise<void> {
   const email = rawEmail.trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) return;
 
@@ -34,7 +35,8 @@ export async function requestEmailLink(rawEmail: string): Promise<void> {
     .bind(await sha256Hex(token), email, new Date(Date.now() + LINK_MINUTES * 6e4).toISOString(), nowIso())
     .run();
 
-  const link = `${env().APP_URL}/auth/verify?token=${encodeURIComponent(token)}`;
+  const back = safeNextPath(next);
+  const link = `${env().APP_URL}/auth/verify?token=${encodeURIComponent(token)}${back === "/" ? "" : `&next=${encodeURIComponent(back)}`}`;
   await sendEmail(
     email,
     "Your botLane sign-in link",

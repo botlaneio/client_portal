@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Reports" };
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const session = await requireSession();
+  const session = await requireSession("/reports");
   const { week } = await searchParams;
   const since = new Date(Date.now() - 44 * 864e5).toISOString();
 

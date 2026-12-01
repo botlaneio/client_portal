@@ -23,7 +23,9 @@
   ],
   "vars": {
     "APP_URL": "https://app.botlane.io",
-    "EMAIL_FROM": "botLane <portal@botlane.io>"
+    "EMAIL_FROM": "botLane <portal@botlane.io>",
+    // The website that holds the only sign-in and sign-up pages; the portal's /login and /signup forward there.
+    "SITE_URL": "https://botlane.io"
   },
   // Live address. Cloudflare creates the DNS record for this custom domain on deploy.
   "routes": [{ "pattern": "app.botlane.io", "custom_domain": true }]
