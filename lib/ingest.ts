@@ -61,7 +61,7 @@ export async function storeEvent(orgId: string, e: IncomingEvent): Promise<"stor
            VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'open', ?9)
            ON CONFLICT (org_id, subject_id) DO UPDATE SET
              kind = excluded.kind, title = excluded.title, detail = excluded.detail, ref_url = excluded.ref_url,
-             status = 'open', resolved_at = NULL`,
+             status = 'open', resolved_at = NULL, decision = NULL, decided_by = NULL`,
         )
         .bind(newId(), orgId, automation.id, e.subject_id, e.approval.kind, e.approval.title, e.approval.detail ?? null, e.ref_url ?? null, e.occurred_at),
     );
